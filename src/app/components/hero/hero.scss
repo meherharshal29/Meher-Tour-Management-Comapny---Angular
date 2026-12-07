@@ -1,0 +1,487 @@
+$bp-tablet: 768px;
+$bp-desktop: 992px;
+
+$brand-teal: #0f4c52;
+$brand-teal-dark: #093539;
+$brand-whatsapp: #28a76b;
+$brand-gold: #b88a2d;
+
+$bg-page: #fafaf8;
+$bg-surface: #ffffff;
+$bg-warm-card: #f6f4ee;
+$bg-soft-teal: #e6f0ef;
+$bg-soft-gold: #fbf5e6;
+$bg-soft-green: #e7f6ee;
+
+$text-primary: #142224;
+$text-secondary: #5e6b6d;
+$text-muted: #869294;
+$border-subtle: #e5e8e8;
+
+$font-serif: 'Playfair Display', Georgia, serif;
+$font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+.mt-hero {
+    padding: 14px 0 12px;
+
+    @media (min-width: $bp-desktop) {
+        padding: 28px 0 24px;
+        background: linear-gradient(180deg, #f4f6f5 0%, #ffffff 100%);
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+
+        @media (min-width: $bp-desktop) {
+            grid-template-columns: minmax(0, 1.35fr) minmax(360px, 0.85fr);
+            gap: 32px;
+            align-items: start;
+        }
+    }
+
+    &__planner-col {
+        display: none;
+
+        @media (min-width: $bp-desktop) {
+            display: block;
+            top: 86px;
+        }
+    }
+}
+
+.mt-hero-banner {
+    position: relative;
+    height: 332px;
+    border-radius: 24px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 12px 30px rgba(15, 76, 82, 0.12);
+
+    @media (min-width: $bp-desktop) {
+        height: 380px;
+    }
+
+    &__img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    &__scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg,
+                rgba(10, 26, 28, 0.14) 0%,
+                rgba(10, 26, 28, 0.28) 45%,
+                rgba(10, 26, 28, 0.85) 100%);
+    }
+
+    &__badge {
+        position: relative;
+        z-index: 2;
+        align-self: flex-start;
+        margin: 16px 0 0 16px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.95);
+        color: $text-primary;
+        font-size: 11.5px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+
+        .mt-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: $brand-whatsapp;
+        }
+    }
+
+    &__copy {
+        position: relative;
+        z-index: 2;
+        padding: 0 20px 28px;
+        color: #ffffff;
+
+        @media (min-width: $bp-desktop) {
+            padding: 0 32px 32px;
+        }
+    }
+
+    &__title {
+        margin: 0;
+        font-family: $font-serif;
+        font-size: 27px;
+        font-weight: 600;
+        line-height: 1.14;
+
+        @media (min-width: $bp-desktop) {
+            font-size: 38px;
+            max-width: 560px;
+        }
+    }
+
+    &__sub {
+        margin: 8px 0 0;
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.9);
+
+        @media (min-width: $bp-desktop) {
+            font-size: 14px;
+            margin-top: 10px;
+        }
+    }
+}
+
+.mt-mobile-search {
+    position: relative;
+    z-index: 4;
+    width: 100%;
+    margin-top: -22px;
+    padding: 10px 12px 10px 16px;
+    border-radius: 16px;
+    border: 1px solid $border-subtle;
+    background: $bg-surface;
+    box-shadow: 0 12px 28px rgba(20, 34, 36, 0.09);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    cursor: pointer;
+
+    @media (min-width: $bp-desktop) {
+        display: none;
+    }
+
+    &__left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        i {
+            color: $text-muted;
+            font-size: 16px;
+        }
+
+        strong {
+            display: block;
+            font-size: 13.5px;
+            color: $text-primary;
+        }
+
+        small {
+            display: block;
+            font-size: 11px;
+            color: $text-secondary;
+        }
+    }
+
+    &__arrow {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: $brand-teal;
+        color: #ffffff;
+        display: grid;
+        place-items: center;
+    }
+}
+
+.mt-chips-row {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 16px 0 6px;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+
+    @media (min-width: $bp-desktop) {
+        flex-wrap: wrap;
+        padding-top: 18px;
+    }
+}
+
+.mt-chip {
+    flex-shrink: 0;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid $border-subtle;
+    background: $bg-surface;
+    color: $text-primary;
+    font-size: 12px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+
+    i {
+        color: $brand-gold;
+    }
+
+    &:hover {
+        border-color: $brand-teal;
+    }
+}
+
+.mt-categories-row {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(56px, 1fr));
+    gap: 8px;
+    padding: 12px 0 14px;
+
+    @media (min-width: $bp-desktop) {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 14px 0 18px;
+    }
+}
+
+.mt-cat-btn {
+    border: none;
+    background: transparent;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+
+    @media (min-width: $bp-desktop) {
+        flex-direction: row;
+        padding: 8px 14px 8px 8px;
+        border-radius: 14px;
+        background: $bg-surface;
+        border: 1px solid $border-subtle;
+        gap: 10px;
+    }
+
+    &__icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        font-size: 19px;
+
+        @media (min-width: $bp-desktop) {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        &.tone-teal {
+            background: $bg-soft-teal;
+            color: $brand-teal;
+        }
+
+        &.tone-gold {
+            background: $bg-soft-gold;
+            color: $brand-gold;
+        }
+
+        &.tone-green {
+            background: $bg-soft-green;
+            color: $brand-whatsapp;
+        }
+    }
+
+    &__label {
+        font-size: 11px;
+        color: $text-secondary;
+        font-weight: 500;
+
+        @media (min-width: $bp-desktop) {
+            font-size: 13px;
+        }
+    }
+
+    &.is-active {
+        @media (min-width: $bp-desktop) {
+            border-color: $brand-teal;
+            background: $bg-soft-teal;
+        }
+
+        .mt-cat-btn__label {
+            color: $text-primary;
+            font-weight: 700;
+        }
+    }
+}
+
+.mt-metrics-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: $bg-warm-card;
+    border: 1px solid #eceae2;
+    border-radius: 16px;
+    padding: 14px 8px;
+    text-align: center;
+
+    @media (min-width: $bp-desktop) {
+        padding: 18px 16px;
+    }
+
+    .mt-metric {
+        position: relative;
+
+        &:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 15%;
+            height: 70%;
+            width: 1px;
+            background: #e2dfd5;
+        }
+
+        strong {
+            display: block;
+            font-family: $font-serif;
+            font-size: 16px;
+            color: $text-primary;
+
+            @media (min-width: $bp-desktop) {
+                font-size: 20px;
+            }
+        }
+
+        span {
+            font-size: 11px;
+            color: $text-secondary;
+
+            @media (min-width: $bp-desktop) {
+                font-size: 12.5px;
+            }
+        }
+    }
+}
+
+/* Desktop Instant Quote Card */
+.mt-quote-card {
+    background: $bg-surface;
+    border: 1px solid $border-subtle;
+    border-radius: 24px;
+    padding: 26px;
+    box-shadow: 0 18px 44px rgba(15, 76, 82, 0.08);
+
+    &__eyebrow {
+        margin: 0;
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        color: $brand-gold;
+    }
+
+    &__title {
+        margin: 6px 0 0;
+        font-family: $font-serif;
+        font-size: 24px;
+        color: $text-primary;
+    }
+
+    &__desc {
+        margin: 6px 0 18px;
+        font-size: 13px;
+        line-height: 1.5;
+        color: $text-secondary;
+    }
+
+    &__submit {
+        width: 100%;
+        margin-top: 6px;
+        padding: 13px 18px;
+        border: none;
+        border-radius: 12px;
+        background: $brand-teal;
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        cursor: pointer;
+        transition: background-color 0.15s ease;
+
+        &:hover {
+            background: $brand-teal-dark;
+        }
+    }
+
+    &__foot {
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px solid $border-subtle;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        color: $text-secondary;
+
+        i {
+            color: $brand-whatsapp;
+        }
+    }
+}
+
+.mt-quote-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.mt-field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.mt-field {
+    label {
+        display: block;
+        font-size: 11.5px;
+        font-weight: 600;
+        color: $text-primary;
+        margin-bottom: 5px;
+    }
+
+    &__box {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        border: 1px solid $border-subtle;
+        background: #fafafa;
+
+        i {
+            color: $brand-teal;
+            font-size: 14px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            border: none;
+            background: transparent;
+            font-size: 13px;
+            color: $text-primary;
+            outline: none;
+        }
+    }
+}

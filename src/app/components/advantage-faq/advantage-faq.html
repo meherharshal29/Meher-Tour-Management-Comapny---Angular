@@ -1,0 +1,103 @@
+<section class="mt-trust-wrap" id="meher-advantage">
+  <div class="mt-container">
+    <!-- THE MEHER ADVANTAGE -->
+    <div class="mt-advantage">
+      <div class="mt-advantage__head">
+        <p class="mt-eyebrow">THE MEHER ADVANTAGE</p>
+        <h2 class="mt-heading">Why Families &amp; Corporates Trust Us</h2>
+      </div>
+
+      <div class="mt-advantage__grid">
+        <article *ngFor="let item of advantages" class="mt-adv-card d-flex align-items-start gap-3">
+          <span class="mt-adv-card__icon flex-shrink-0" [ngClass]="'tone-' + item.tone">
+            <i [class]="item.icon"></i>
+          </span>
+          <div class="mt-adv-card__copy">
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.description }}</p>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- FREQUENTLY ASKED QUESTIONS -->
+    <div class="mt-faq" id="faq-section">
+      <div class="mt-faq__head">
+        <p class="mt-eyebrow">GOT QUESTIONS?</p>
+        <h2 class="mt-heading">Frequently Asked Questions</h2>
+      </div>
+
+      <div class="mt-faq__list d-flex flex-column gap-2">
+        <div
+          *ngFor="let faq of faqs; let idx = index"
+          class="mt-faq-item"
+          [class.is-open]="faq.open"
+        >
+          <button
+            type="button"
+            class="mt-faq-item__btn border-0 bg-transparent w-100 d-flex align-items-center justify-content-between gap-3 text-start"
+            [attr.aria-expanded]="faq.open"
+            (click)="toggleFaq(idx)"
+          >
+            <span>{{ faq.question }}</span>
+            <i
+              class="bi"
+              [ngClass]="faq.open ? 'bi-chevron-up' : 'bi-chevron-down'"
+              aria-hidden="true"
+            ></i>
+          </button>
+
+          <div class="mt-faq-item__body" *ngIf="faq.open">
+            <p>{{ faq.answer }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 24/7 CONCIERGE DESK FOOTER -->
+<footer class="mt-footer">
+  <div class="mt-container">
+    <div class="mt-footer__inner">
+      <div class="mt-footer__brand">
+        <p class="mt-eyebrow">24/7 CONCIERGE DESK</p>
+        <h2 class="mt-footer__title">Meher Tours Management Company</h2>
+        <p class="mt-footer__loc d-inline-flex align-items-center gap-1">
+          <i class="bi bi-geo-alt-fill"></i>
+          <span>Nagpur, Maharashtra • Pan-India Operations</span>
+        </p>
+      </div>
+
+      <div class="mt-footer__actions">
+        <button
+          type="button"
+          class="mt-btn-wa border-0 d-inline-flex align-items-center justify-content-center gap-2"
+          (click)="openWhatsApp()"
+        >
+          <i class="bi bi-whatsapp"></i>
+          <span>WhatsApp</span>
+        </button>
+
+        <a
+          class="mt-btn-call d-inline-flex align-items-center justify-content-center gap-2"
+          [href]="'tel:+91' + phoneNumber"
+        >
+          <i class="bi bi-telephone-fill"></i>
+          <span>{{ phoneNumber }}</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-footer__bottom">
+      <span>© {{ currentYear }} Meher Tours Management Company. All rights reserved.</span>
+      <span class="mt-footer__links">
+        <a href="#signature-fleet">Luxury Fleet</a>
+        <span>•</span>
+        <a href="#curated-packages">Tour Packages</a>
+        <span>•</span>
+        <a href="#hospitality-logistics">Hotel Logistics</a>
+      </span>
+    </div>
+  </div>
+</footer>

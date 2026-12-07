@@ -1,0 +1,155 @@
+<section class="mt-hero">
+  <div class="mt-container">
+    <div class="mt-hero__grid">
+      <!-- LEFT / MAIN VISUAL COLUMN -->
+      <div class="mt-hero__visual-col">
+        <div class="mt-hero-banner">
+          <img
+            [src]="heroImageUrl"
+            alt="Force Urbania luxury fleet on scenic mountain road"
+            class="mt-hero-banner__img"
+          />
+          <div class="mt-hero-banner__scrim"></div>
+
+          <span class="mt-hero-banner__badge">
+            <span class="mt-dot"></span>
+            Fleet, Verified Hotels &amp; Tours
+          </span>
+
+          <div class="mt-hero-banner__copy">
+            <h1 class="mt-hero-banner__title">
+              Luxury Fleet &amp; Hotel Stays, Seamlessly Managed.
+            </h1>
+            <p class="mt-hero-banner__sub">
+              Force Urbania • 26-Seater Traveller • Kia Carens • Boutique Stays
+            </p>
+          </div>
+        </div>
+
+        <!-- Mobile-only Floating Search Trigger -->
+        <button type="button" class="mt-mobile-search" (click)="emitPlan()">
+          <span class="mt-mobile-search__left">
+            <i class="bi bi-search"></i>
+            <span>
+              <strong>Plan your next journey</strong>
+              <small>Pick route, group size &amp; instant quote</small>
+            </span>
+          </span>
+          <span class="mt-mobile-search__arrow">
+            <i class="bi bi-arrow-right"></i>
+          </span>
+        </button>
+
+        <!-- Popular Destination Chips -->
+        <div class="mt-chips-row">
+          <button
+            *ngFor="let route of quickRoutes"
+            type="button"
+            class="mt-chip"
+            (click)="selectQuickRoute(route.query)"
+          >
+            <i class="bi bi-geo-alt-fill"></i>
+            <span>{{ route.label }}</span>
+          </button>
+        </div>
+
+        <!-- 5 Category Tiles -->
+        <div class="mt-categories-row">
+          <button
+            *ngFor="let cat of categories"
+            type="button"
+            class="mt-cat-btn"
+            [class.is-active]="selectedCategoryId === cat.id"
+            (click)="selectCategory(cat.id)"
+          >
+            <span class="mt-cat-btn__icon" [ngClass]="'tone-' + cat.tone">
+              <i [class]="cat.icon"></i>
+            </span>
+            <span class="mt-cat-btn__label">{{ cat.label }}</span>
+          </button>
+        </div>
+
+        <!-- Trust Metrics Strip -->
+        <div class="mt-metrics-strip">
+          <div class="mt-metric">
+            <strong>100%</strong>
+            <span>Verified Hotels</span>
+          </div>
+          <div class="mt-metric">
+            <strong>4 to 26+</strong>
+            <span>Modern Fleet</span>
+          </div>
+          <div class="mt-metric">
+            <strong>24/7</strong>
+            <span>Trip Manager</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN (DESKTOP CONCIERGE INSTANT QUOTE CARD) -->
+      <aside class="mt-hero__planner-col" aria-label="Instant Trip Quote Planner">
+        <div class="mt-quote-card">
+          <p class="mt-quote-card__eyebrow">INSTANT CONCIERGE DESK</p>
+          <h2 class="mt-quote-card__title">Plan Your Next Journey</h2>
+          <p class="mt-quote-card__desc">
+            Get a transparent, consolidated quote for chauffeur-driven vehicles &amp; verified
+            hotels.
+          </p>
+
+          <form class="mt-quote-form" (ngSubmit)="submitDesktopQuote()">
+            <div class="mt-field">
+              <label for="routeInput">Route / Destination</label>
+              <div class="mt-field__box">
+                <i class="bi bi-geo-alt"></i>
+                <input
+                  id="routeInput"
+                  type="text"
+                  name="route"
+                  [(ngModel)]="routeQuery"
+                  placeholder="e.g. Nagpur to Ujjain & Omkareshwar"
+                />
+              </div>
+            </div>
+
+            <div class="mt-field-row">
+              <div class="mt-field">
+                <label for="groupSelect">Group Size</label>
+                <div class="mt-field__box">
+                  <i class="bi bi-people"></i>
+                  <select id="groupSelect" name="groupSize" [(ngModel)]="groupSize">
+                    <option value="4-6 Pax">4–6 Pax (MUV)</option>
+                    <option value="10-17 Pax">10–17 Pax (Urbania)</option>
+                    <option value="18-26 Pax">18–26 Pax (Coach)</option>
+                    <option value="26+ Wedding/Corp">26+ Convoy</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="mt-field">
+                <label for="serviceSelect">Requirement</label>
+                <div class="mt-field__box">
+                  <i class="bi bi-briefcase"></i>
+                  <select id="serviceSelect" name="serviceType" [(ngModel)]="serviceType">
+                    <option value="Fleet + Hotels">Fleet + Hotels</option>
+                    <option value="Only Luxury Fleet">Only Fleet</option>
+                    <option value="Curated Package">Tour Package</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="mt-quote-card__submit">
+              <span>Get Instant Quote</span>
+              <i class="bi bi-arrow-right"></i>
+            </button>
+          </form>
+
+          <div class="mt-quote-card__foot">
+            <i class="bi bi-shield-check"></i>
+            <span>Zero hidden tolls • Single consolidated invoice</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

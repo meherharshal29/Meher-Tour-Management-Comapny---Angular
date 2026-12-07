@@ -1,0 +1,379 @@
+$bp-tablet: 768px;
+$bp-desktop: 992px;
+
+$brand-teal: #0f4c52;
+$brand-whatsapp: #28a76b;
+$brand-whatsapp-dark: #218f5b;
+$brand-gold: #b88a2d;
+
+$bg-page: #fafaf8;
+$bg-surface: #ffffff;
+$bg-warm-card: #f8f7f3;
+$bg-soft-teal: #e6f0ef;
+$bg-soft-gold: #fbf5e6;
+$bg-soft-green: #e7f6ee;
+
+$text-primary: #142224;
+$text-secondary: #5e6b6d;
+$text-muted: #869294;
+$border-subtle: #e5e8e8;
+
+$font-serif: 'Playfair Display', Georgia, serif;
+
+.mt-container {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: 16px;
+
+    @media (min-width: $bp-tablet) {
+        padding-inline: 24px;
+    }
+
+    @media (min-width: $bp-desktop) {
+        padding-inline: 32px;
+    }
+}
+
+.mt-eyebrow {
+    margin: 0;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $brand-gold;
+
+    @media (min-width: $bp-desktop) {
+        font-size: 11px;
+    }
+}
+
+.mt-heading {
+    margin: 4px 0 0;
+    font-family: $font-serif;
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.22;
+    color: $text-primary;
+
+    @media (min-width: $bp-desktop) {
+        font-size: 30px;
+    }
+}
+
+.mt-trust-wrap {
+    padding: 16px 0 24px;
+
+    @media (min-width: $bp-desktop) {
+        padding: 36px 0 56px;
+    }
+}
+
+/* THE MEHER ADVANTAGE */
+.mt-advantage {
+    margin-bottom: 32px;
+
+    @media (min-width: $bp-desktop) {
+        margin-bottom: 52px;
+    }
+
+    &__head {
+        margin-bottom: 16px;
+
+        @media (min-width: $bp-desktop) {
+            margin-bottom: 24px;
+        }
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+
+        @media (min-width: $bp-desktop) {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+        }
+    }
+}
+
+.mt-adv-card {
+    padding: 4px 0;
+
+    @media (min-width: $bp-desktop) {
+        padding: 22px;
+        border-radius: 20px;
+        background: $bg-surface;
+        border: 1px solid $border-subtle;
+        box-shadow: 0 8px 24px rgba(15, 76, 82, 0.04);
+        flex-direction: column;
+    }
+
+    &__icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        font-size: 16px;
+        margin-top: 2px;
+
+        @media (min-width: $bp-desktop) {
+            width: 44px;
+            height: 44px;
+            font-size: 19px;
+            margin-top: 0;
+        }
+
+        &.tone-teal {
+            background: $bg-soft-teal;
+            color: $brand-teal;
+        }
+
+        &.tone-green {
+            background: $bg-soft-green;
+            color: $brand-whatsapp;
+        }
+
+        &.tone-gold {
+            background: $bg-soft-gold;
+            color: $brand-gold;
+        }
+    }
+
+    &__copy {
+        h3 {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 700;
+            color: $text-primary;
+
+            @media (min-width: $bp-desktop) {
+                font-size: 16px;
+            }
+        }
+
+        p {
+            margin: 4px 0 0;
+            font-size: 12px;
+            line-height: 1.5;
+            color: $text-secondary;
+
+            @media (min-width: $bp-desktop) {
+                font-size: 13px;
+                margin-top: 6px;
+            }
+        }
+    }
+}
+
+/* FREQUENTLY ASKED QUESTIONS */
+.mt-faq {
+    &__head {
+        margin-bottom: 14px;
+
+        @media (min-width: $bp-desktop) {
+            margin-bottom: 22px;
+        }
+    }
+
+    &__list {
+        max-width: 880px;
+    }
+}
+
+.mt-faq-item {
+    border-radius: 14px;
+    border: 1px solid $border-subtle;
+    background: $bg-surface;
+    overflow: hidden;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+    &.is-open {
+        border-color: rgba(15, 76, 82, 0.35);
+        box-shadow: 0 8px 20px rgba(15, 76, 82, 0.05);
+    }
+
+    &__btn {
+        padding: 14px 16px;
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.4;
+        color: $text-primary;
+        cursor: pointer;
+
+        @media (min-width: $bp-desktop) {
+            padding: 17px 20px;
+            font-size: 15px;
+        }
+
+        i {
+            color: $brand-teal;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+    }
+
+    &__body {
+        padding: 0 16px 15px;
+
+        @media (min-width: $bp-desktop) {
+            padding: 0 20px 18px;
+        }
+
+        p {
+            margin: 0;
+            padding-top: 10px;
+            border-top: 1px solid #f0f2f2;
+            font-size: 12px;
+            line-height: 1.58;
+            color: $text-secondary;
+
+            @media (min-width: $bp-desktop) {
+                font-size: 13.5px;
+            }
+        }
+    }
+}
+
+/* 24/7 CONCIERGE DESK FOOTER */
+.mt-footer {
+    background: $bg-warm-card;
+    border-top: 1px solid #ece9df;
+    padding: 26px 0 24px;
+
+    @media (min-width: $bp-desktop) {
+        padding: 44px 0 28px;
+    }
+
+    &__inner {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+
+        @media (min-width: $bp-desktop) {
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+    }
+
+    &__title {
+        margin: 5px 0 0;
+        font-family: $font-serif;
+        font-size: 21px;
+        font-weight: 600;
+        color: $text-primary;
+        line-height: 1.2;
+
+        @media (min-width: $bp-desktop) {
+            font-size: 26px;
+        }
+    }
+
+    &__loc {
+        margin: 6px 0 0;
+        font-size: 12px;
+        color: $text-secondary;
+
+        @media (min-width: $bp-desktop) {
+            font-size: 13.5px;
+        }
+
+        i {
+            color: $brand-teal;
+        }
+    }
+
+    &__actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+
+        @media (min-width: $bp-desktop) {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+    }
+
+    &__bottom {
+        margin-top: 20px;
+        padding-top: 14px;
+        border-top: 1px solid #e6e3d8;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 11px;
+        color: $text-muted;
+
+        @media (min-width: $bp-desktop) {
+            margin-top: 28px;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+        }
+    }
+
+    &__links {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        a {
+            color: $text-secondary;
+            text-decoration: none;
+
+            &:hover {
+                color: $brand-teal;
+                text-decoration: underline;
+            }
+        }
+    }
+}
+
+.mt-btn-wa,
+.mt-btn-call {
+    padding: 11px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+
+    @media (min-width: $bp-desktop) {
+        padding: 12px 22px;
+        font-size: 14px;
+    }
+
+    &:hover {
+        transform: translateY(-1px);
+    }
+}
+
+.mt-btn-wa {
+    background: $brand-whatsapp;
+    color: #ffffff;
+
+    &:hover {
+        background: $brand-whatsapp-dark;
+    }
+}
+
+.mt-btn-call {
+    background: $bg-surface;
+    border: 1px solid $border-subtle;
+    color: $text-primary;
+
+    i {
+        color: $brand-teal;
+    }
+
+    &:hover {
+        border-color: $brand-teal;
+        color: $brand-teal;
+    }
+}

@@ -1,0 +1,137 @@
+<section
+  class="mt-fleet"
+  id="signature-fleet"
+  (mouseenter)="onMouseEnter()"
+  (mouseleave)="onMouseLeave()"
+>
+  <div class="mt-container">
+    <!-- Section Header -->
+    <div class="mt-fleet__header d-flex align-items-end justify-content-between gap-3">
+      <div>
+        <p class="mt-fleet__eyebrow">GPS-TRACKED • CHAUFFEUR DRIVEN</p>
+        <h2 class="mt-fleet__title">Signature Luxury Fleet</h2>
+      </div>
+
+      <div class="mt-fleet__header-actions d-flex align-items-center gap-3">
+        <!-- Desktop Category Quick Filter Pills -->
+        <div class="mt-fleet__pills" role="tablist" aria-label="Filter fleet by type">
+          <button
+            type="button"
+            class="mt-filter-pill rounded-pill"
+            [class.is-active]="activeFilter === 'all'"
+            (click)="setFilter('all')"
+          >
+            All Fleet
+          </button>
+          <button
+            type="button"
+            class="mt-filter-pill rounded-pill"
+            [class.is-active]="activeFilter === 'urbania'"
+            (click)="setFilter('urbania')"
+          >
+            Urbania
+          </button>
+          <button
+            type="button"
+            class="mt-filter-pill rounded-pill"
+            [class.is-active]="activeFilter === '26-seater'"
+            (click)="setFilter('26-seater')"
+          >
+            26-Seater
+          </button>
+          <button
+            type="button"
+            class="mt-filter-pill rounded-pill"
+            [class.is-active]="activeFilter === 'family-muv'"
+            (click)="setFilter('family-muv')"
+          >
+            Family MUV
+          </button>
+        </div>
+
+        <button
+          type="button"
+          class="mt-view-all-btn border-0 bg-transparent d-inline-flex align-items-center gap-1"
+          (click)="viewAll.emit()"
+        >
+          <span>View All</span>
+          <i class="bi bi-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Responsive Fleet Track: Auto-Slide Carousel on Mobile (<768px), Grid on Tablet/Desktop -->
+    <div
+      #fleetTrack
+      class="mt-fleet__track"
+      (touchstart)="onUserInteract()"
+      (wheel)="onUserInteract()"
+    >
+      <article *ngFor="let vehicle of filteredVehicles" class="mt-fleet-card">
+        <div class="mt-fleet-card__media">
+          <img [src]="vehicle.imageUrl" [alt]="vehicle.name" loading="lazy" />
+          <span class="mt-fleet-card__badge rounded-pill">{{ vehicle.badge }}</span>
+        </div>
+
+        <div class="mt-fleet-card__body d-flex flex-column">
+          <div class="mt-fleet-card__meta d-flex align-items-center gap-3">
+            <span>
+              <i class="bi bi-people-fill"></i>
+              {{ vehicle.seating }}
+            </span>
+            <span>
+              <i class="bi bi-snow"></i>
+              {{ vehicle.acLabel }}
+            </span>
+          </div>
+
+          <h3 class="mt-fleet-card__name">{{ vehicle.name }}</h3>
+
+          <p class="mt-fleet-card__highlights d-flex align-items-center gap-1">
+            <i class="bi bi-stars"></i>
+            <span>{{ vehicle.highlights }}</span>
+          </p>
+
+          <p class="mt-fleet-card__desc">{{ vehicle.description }}</p>
+
+          <div
+            class="mt-fleet-card__footer d-flex align-items-center justify-content-between gap-2 mt-auto"
+          >
+            <button
+              type="button"
+              class="mt-btn-book border-0 d-inline-flex align-items-center justify-content-center gap-1"
+              (click)="onBookVehicle(vehicle)"
+            >
+              <i class="bi bi-calendar2-check"></i>
+              <span>Book Vehicle</span>
+            </button>
+
+            <button
+              type="button"
+              class="mt-btn-specs border-0 bg-transparent"
+              (click)="onOpenSpecs(vehicle)"
+            >
+              Specs
+            </button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Mobile Carousel Indicator Dots (Hidden on >=768px) -->
+    <div
+      class="mt-fleet__dots d-flex justify-content-center align-items-center gap-2"
+      *ngIf="filteredVehicles.length > 1"
+      aria-label="Fleet slide indicators"
+    >
+      <button
+        *ngFor="let v of filteredVehicles; let idx = index"
+        type="button"
+        class="mt-dot-btn border-0 p-0"
+        [class.is-active]="activeSlideIndex === idx"
+        [attr.aria-label]="'Slide ' + (idx + 1)"
+        (click)="goToSlide(idx, true)"
+      ></button>
+    </div>
+  </div>
+</section>

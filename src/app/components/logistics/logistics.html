@@ -1,0 +1,92 @@
+<section class="mt-logistics" id="hospitality-logistics">
+  <div class="mt-container">
+    <div class="mt-logistics__card">
+      <div class="mt-logistics__grid">
+        <!-- Photo Collage Column -->
+        <div class="mt-logistics__media-col">
+          <div class="mt-logistics__photos">
+            <figure class="mt-photo-tile">
+              <img
+                [src]="hotelImageUrl"
+                alt="Verified partner resort swimming pool and heritage stay"
+                loading="lazy"
+              />
+            </figure>
+
+            <figure class="mt-photo-tile">
+              <img
+                [src]="fleetArrivalImageUrl"
+                alt="Force Urbania luxury fleet arriving at hotel entrance"
+                loading="lazy"
+              />
+            </figure>
+          </div>
+        </div>
+
+        <!-- Content & Checkpoints Column -->
+        <div class="mt-logistics__content-col d-flex flex-column">
+          <div
+            class="mt-logistics__top-meta d-flex align-items-center justify-content-between gap-2"
+          >
+            <span class="mt-logistics__eyebrow">HOSPITALITY &amp; EVENTS</span>
+            <span class="mt-logistics__rating rounded-pill d-inline-flex align-items-center gap-1">
+              <i class="bi bi-star-fill"></i>
+              <span>4.9 Rated</span>
+            </span>
+          </div>
+
+          <h2 class="mt-logistics__title">Hotel Stays &amp; Guest Logistics Under One Roof</h2>
+
+          <p class="mt-logistics__lead">
+            Unlike ordinary cab operators, Meher Tours Management Company manages your entire
+            hospitality experience — synchronizing every room check-in with every vehicle arrival.
+          </p>
+
+          <!-- Mobile-only Photo Pair (shown in exact screenshot order on mobile) -->
+          <div class="mt-logistics__mobile-photos">
+            <figure class="mt-photo-tile">
+              <img
+                [src]="hotelImageUrl"
+                alt="Verified partner resort swimming pool and heritage stay"
+                loading="lazy"
+              />
+            </figure>
+
+            <figure class="mt-photo-tile">
+              <img
+                [src]="fleetArrivalImageUrl"
+                alt="Force Urbania luxury fleet arriving at hotel entrance"
+                loading="lazy"
+              />
+            </figure>
+          </div>
+
+          <!-- 3 Hospitality Checkpoints -->
+          <div class="mt-logistics__features d-flex flex-column gap-3">
+            <div *ngFor="let item of pillars" class="mt-pillar d-flex align-items-start gap-3">
+              <span class="mt-pillar__icon flex-shrink-0">
+                <i [class]="item.icon"></i>
+              </span>
+              <div class="mt-pillar__copy">
+                <h3>{{ item.title }}</h3>
+                <p>{{ item.description }}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Primary CTA -->
+          <div class="mt-logistics__cta-wrap mt-auto">
+            <button
+              type="button"
+              class="mt-logistics__cta border-0 w-100 d-inline-flex align-items-center justify-content-center gap-2"
+              (click)="onPlanLogistics()"
+            >
+              <i class="bi bi-stars"></i>
+              <span>Plan Hotel + Fleet Logistics</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

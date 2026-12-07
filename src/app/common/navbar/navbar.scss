@@ -1,0 +1,185 @@
+$bp-desktop: 992px;
+
+$brand-teal: #0f4c52;
+$brand-whatsapp: #28a76b;
+
+$bg-soft-teal: #e6f0ef;
+$bg-soft-green: #e7f6ee;
+
+$text-primary: #142224;
+$text-secondary: #5e6b6d;
+$border-subtle: #e5e8e8;
+
+$font-serif: 'Playfair Display', Georgia, serif;
+
+.mt-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid $border-subtle;
+
+    &__inner {
+        max-width: 1240px;
+        margin-inline: auto;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+
+        @media (min-width: $bp-desktop) {
+            padding: 14px 32px;
+        }
+    }
+
+    &__brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    &__logo {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: $bg-soft-teal;
+        color: $brand-teal;
+        display: grid;
+        place-items: center;
+        font-size: 18px;
+        flex-shrink: 0;
+
+        @media (min-width: $bp-desktop) {
+            width: 42px;
+            height: 42px;
+            font-size: 20px;
+        }
+    }
+
+    &__titles {
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__title {
+        font-family: $font-serif;
+        font-size: 18px;
+        font-weight: 700;
+        color: $text-primary;
+        line-height: 1.15;
+
+        @media (min-width: $bp-desktop) {
+            font-size: 21px;
+        }
+    }
+
+    &__subtitle {
+        font-size: 11px;
+        color: $text-secondary;
+        margin-top: 2px;
+
+        @media (min-width: $bp-desktop) {
+            font-size: 12px;
+        }
+    }
+
+    &__links {
+        display: none;
+
+        @media (min-width: $bp-desktop) {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+    }
+
+    &__actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+}
+
+.mt-nav-link {
+    border: none;
+    background: transparent;
+    padding: 6px 2px;
+    font-size: 14px;
+    font-weight: 500;
+    color: $text-secondary;
+    position: relative;
+    cursor: pointer;
+    transition: color 0.15s ease;
+
+    &:hover,
+    &.is-active {
+        color: $brand-teal;
+        font-weight: 600;
+    }
+
+    &.is-active::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -4px;
+        height: 2px;
+        border-radius: 2px;
+        background: $brand-teal;
+    }
+}
+
+.mt-desktop-only {
+    display: none;
+
+    @media (min-width: $bp-desktop) {
+        display: inline;
+    }
+}
+
+.mt-action-call,
+.mt-action-wa {
+    height: 38px;
+    width: 38px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+
+    @media (min-width: $bp-desktop) {
+        width: auto;
+        height: 40px;
+        padding: 0 16px;
+    }
+
+    &:hover {
+        transform: translateY(-1px);
+    }
+}
+
+.mt-action-call {
+    background: #f5f7f7;
+    border: 1px solid $border-subtle;
+    color: $brand-teal;
+}
+
+.mt-action-wa {
+    border: none;
+    background: $bg-soft-green;
+    color: $brand-whatsapp;
+
+    @media (min-width: $bp-desktop) {
+        background: $brand-whatsapp;
+        color: #ffffff;
+    }
+}

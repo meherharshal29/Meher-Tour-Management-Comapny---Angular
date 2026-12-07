@@ -1,0 +1,108 @@
+<section
+  class="mt-packages"
+  id="curated-packages"
+  (mouseenter)="onMouseEnter()"
+  (mouseleave)="onMouseLeave()"
+>
+  <div class="mt-container">
+    <!-- Section Header -->
+    <div class="mt-packages__header d-flex align-items-end justify-content-between gap-3">
+      <div>
+        <p class="mt-packages__eyebrow">SIGHTSEEING</p>
+        <h2 class="mt-packages__title">Curated Tour Packages</h2>
+      </div>
+
+      <button
+        type="button"
+        class="mt-view-pill rounded-pill d-inline-flex align-items-center gap-1"
+        (click)="viewAll.emit()"
+      >
+        <span>View All</span>
+        <i class="bi bi-arrow-right"></i>
+      </button>
+    </div>
+
+    <!-- Responsive Track: Auto-Slide Carousel on Mobile (<768px), Grid on Tablet/Desktop -->
+    <div
+      #packagesTrack
+      class="mt-packages__track"
+      (touchstart)="onUserInteract()"
+      (wheel)="onUserInteract()"
+    >
+      <article *ngFor="let pkg of packages" class="mt-pkg-card">
+        <!-- Media Banner with Overlay Route & Title -->
+        <div class="mt-pkg-card__media">
+          <img [src]="pkg.imageUrl" [alt]="pkg.title" loading="lazy" />
+          <div class="mt-pkg-card__scrim"></div>
+
+          <span class="mt-pkg-card__duration rounded-pill">
+            {{ pkg.durationBadge }}
+          </span>
+
+          <div class="mt-pkg-card__media-copy">
+            <p class="mt-pkg-card__route d-flex align-items-center gap-1">
+              <i class="bi bi-geo-alt-fill"></i>
+              <span>{{ pkg.routeSummary }}</span>
+            </p>
+            <h3 class="mt-pkg-card__title">{{ pkg.title }}</h3>
+          </div>
+        </div>
+
+        <!-- Card Body -->
+        <div class="mt-pkg-card__body d-flex flex-column">
+          <p class="mt-pkg-card__desc">{{ pkg.description }}</p>
+
+          <!-- 2x2 Inclusions Checklist -->
+          <div class="mt-pkg-card__inclusions">
+            <span
+              *ngFor="let inc of pkg.inclusions"
+              class="mt-inc-item d-inline-flex align-items-center gap-1"
+            >
+              <i class="bi bi-check-circle-fill"></i>
+              <span>{{ inc }}</span>
+            </span>
+          </div>
+
+          <!-- Footer Actions -->
+          <div
+            class="mt-pkg-card__footer d-flex align-items-center justify-content-between gap-2 mt-auto"
+          >
+            <button
+              type="button"
+              class="mt-btn-details border-0 bg-transparent d-inline-flex align-items-center gap-1"
+              (click)="onViewDetails(pkg)"
+            >
+              <span>View Details</span>
+              <i class="bi bi-arrow-right"></i>
+            </button>
+
+            <button
+              type="button"
+              class="mt-btn-quote border-0 d-inline-flex align-items-center justify-content-center gap-2"
+              (click)="onGetQuote(pkg)"
+            >
+              <i class="bi bi-chat-square-text"></i>
+              <span>Get Quote</span>
+            </button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Mobile Slide Indicator Dots -->
+    <div
+      class="mt-packages__dots d-flex justify-content-center align-items-center gap-2"
+      *ngIf="packages.length > 1"
+      aria-label="Tour package slide indicators"
+    >
+      <button
+        *ngFor="let p of packages; let idx = index"
+        type="button"
+        class="mt-dot-btn border-0 p-0"
+        [class.is-active]="activeSlideIndex === idx"
+        [attr.aria-label]="'Package slide ' + (idx + 1)"
+        (click)="goToSlide(idx, true)"
+      ></button>
+    </div>
+  </div>
+</section>
