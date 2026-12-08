@@ -1,14 +1,16 @@
 <nav class="mt-bottom-nav" aria-label="Mobile navigation">
-  <button
+  <a
     *ngFor="let tab of tabs"
-    type="button"
-    class="mt-bottom-nav__item border-0 bg-transparent d-flex flex-column align-items-center"
+    [routerLink]="tab.route"
+    routerLinkActive="is-active"
+    [routerLinkActiveOptions]="{ exact: tab.exact }"
+    class="mt-bottom-nav__item text-decoration-none d-flex flex-column align-items-center"
     [class.is-active]="activeTab === tab.id"
-    (click)="selectTab(tab.id)"
+    (click)="selectTab(tab)"
   >
     <span class="mt-bottom-nav__pill rounded-pill">
       <i [class]="tab.icon"></i>
     </span>
     <span class="mt-bottom-nav__label">{{ tab.label }}</span>
-  </button>
+  </a>
 </nav>

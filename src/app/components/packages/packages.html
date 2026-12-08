@@ -15,7 +15,7 @@
       <button
         type="button"
         class="mt-view-pill rounded-pill d-inline-flex align-items-center gap-1"
-        (click)="viewAll.emit()"
+        (click)="onViewAll()"
       >
         <span>View All</span>
         <i class="bi bi-arrow-right"></i>
@@ -31,7 +31,14 @@
     >
       <article *ngFor="let pkg of packages" class="mt-pkg-card">
         <!-- Media Banner with Overlay Route & Title -->
-        <div class="mt-pkg-card__media">
+        <div
+          class="mt-pkg-card__media"
+          role="button"
+          tabindex="0"
+          [attr.aria-label]="'View details for ' + pkg.title"
+          (click)="openDetails(pkg)"
+          (keydown.enter)="openDetails(pkg)"
+        >
           <img [src]="pkg.imageUrl" [alt]="pkg.title" loading="lazy" />
           <div class="mt-pkg-card__scrim"></div>
 
@@ -70,7 +77,7 @@
             <button
               type="button"
               class="mt-btn-details border-0 bg-transparent d-inline-flex align-items-center gap-1"
-              (click)="onViewDetails(pkg)"
+              (click)="openDetails(pkg)"
             >
               <span>View Details</span>
               <i class="bi bi-arrow-right"></i>
@@ -106,3 +113,80 @@
     </div>
   </div>
 </section>
+
+<!-- PACKAGE DETAILS MODAL / BOTTOM SHEET -->
+<div
+  *ngIf="selectedPackage as detail"
+  class="mt-modal-backdrop"
+  role="dialog"
+  aria-modal="true"
+  [attr.aria-label]="detail.title + ' details'"
+  (click)="closeDetails()"
+>
+  <div class="mt-detail-modal" (click)="$event.stopPropagation()">
+    <div class="mt-detail-modal__media">
+      <img [src]="detail.imageUrl" [alt]="detail.title" />
+      <button
+        type="button"
+        class="mt-detail-modal__close border-0"
+        aria-label="Close package details"
+        (click)="closeDetails()"
+      >
+        <i class="bi bi-x-lg"></i>
+      </button>
+      <span class="mt-detail-modal__duration rounded-pill">{{ detail.durationBadge }}</span>
+    </div>
+
+    <div class="mt-detail-modal__body">
+      <h2 class="mt-detail-modal__title">{{ detail.title }}</h2>
+      <p class="mt-detail-modal__subroute">
+        {{ detail.detailSubroute || detail.routeSummary }}
+      </p>
+      <p class="mt-detail-modal__desc">
+        {{ detail.fullDescription || detail.description }}
+      </p>
+
+      <div class="mt-detail-modal__highlights">
+        <p class="mt-detail-modal__sec-label">KEY HIGHLIGHTS &amp; INCLUSIONS</p>
+        <ul class="mt-check-list list-unstyled mb-0 d-flex flex-column gap-2">
+          <li
+            *ngFor="let point of detail.modalHighlights || detail.inclusions"
+            class="d-flex align-items-start gap-2"
+          >
+            <i class="bi bi-check-circle-fill flex-shrink-0"></i>
+            <span>{{ point }}</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Primary WhatsApp CTA -->
+      <button
+        type="button"
+        class="mt-modal-wa border-0 w-100 d-flex align-items-center justify-content-center gap-2"
+        (click)="getQuoteOnWhatsApp(detail)"
+      >
+        <i class="bi bi-chat-square-text"></i>
+        <span>Book / Ask Price on WhatsApp</span>
+      </button>
+
+      <!-- Secondary Call & Customize Row -->
+      <div class="mt-modal-secondary d-grid gap-2">
+        <a
+          class="mt-modal-call d-inline-flex align-items-center justify-content-center gap-2"
+          [href]="'tel:+91' + cleanPhoneNumber"
+        >
+          <i class="bi bi-telephone-fill"></i>
+          <span>Call Desk</span>
+        </a>
+
+        <button
+          type="button"
+          class="mt-modal-custom border-0 bg-transparent"
+          (click)="customizeInPlanner(detail)"
+        >
+          Customize
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

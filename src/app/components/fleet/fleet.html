@@ -68,7 +68,14 @@
       (wheel)="onUserInteract()"
     >
       <article *ngFor="let vehicle of filteredVehicles" class="mt-fleet-card">
-        <div class="mt-fleet-card__media">
+        <div
+          class="mt-fleet-card__media"
+          role="button"
+          tabindex="0"
+          [attr.aria-label]="'View specifications for ' + vehicle.name"
+          (click)="openSpecs(vehicle)"
+          (keydown.enter)="openSpecs(vehicle)"
+        >
           <img [src]="vehicle.imageUrl" [alt]="vehicle.name" loading="lazy" />
           <span class="mt-fleet-card__badge rounded-pill">{{ vehicle.badge }}</span>
         </div>
@@ -109,7 +116,7 @@
             <button
               type="button"
               class="mt-btn-specs border-0 bg-transparent"
-              (click)="onOpenSpecs(vehicle)"
+              (click)="openSpecs(vehicle)"
             >
               Specs
             </button>
@@ -135,3 +142,79 @@
     </div>
   </div>
 </section>
+
+<!-- VEHICLE SPECS & DETAILS MODAL / BOTTOM SHEET -->
+<div
+  *ngIf="selectedVehicle as detail"
+  class="mt-modal-backdrop"
+  role="dialog"
+  aria-modal="true"
+  [attr.aria-label]="detail.name + ' specifications'"
+  (click)="closeSpecs()"
+>
+  <div class="mt-specs-modal" (click)="$event.stopPropagation()">
+    <div class="mt-specs-modal__media">
+      <img [src]="detail.imageUrl" [alt]="detail.name" />
+      <button
+        type="button"
+        class="mt-specs-modal__close border-0"
+        aria-label="Close specifications"
+        (click)="closeSpecs()"
+      >
+        <i class="bi bi-x-lg"></i>
+      </button>
+      <span class="mt-specs-modal__badge rounded-pill">
+        {{ detail.topBadge || detail.badge }}
+      </span>
+    </div>
+
+    <div class="mt-specs-modal__body">
+      <h2 class="mt-specs-modal__title">{{ detail.name }}</h2>
+      <p class="mt-specs-modal__meta">
+        {{ detail.seating }} • {{ detail.luggageAndAc || detail.acLabel }}
+      </p>
+      <p class="mt-specs-modal__desc">
+        {{ detail.fullDescription || detail.description }}
+      </p>
+
+      <div class="mt-specs-modal__highlights" *ngIf="detail.modalHighlights?.length">
+        <p class="mt-specs-modal__sec-label">KEY HIGHLIGHTS &amp; INCLUSIONS</p>
+        <ul class="mt-check-list list-unstyled mb-0 d-flex flex-column gap-2">
+          <li *ngFor="let point of detail.modalHighlights" class="d-flex align-items-start gap-2">
+            <i class="bi bi-check-circle-fill flex-shrink-0"></i>
+            <span>{{ point }}</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Primary WhatsApp CTA -->
+      <button
+        type="button"
+        class="mt-modal-wa border-0 w-100 d-flex align-items-center justify-content-center gap-2"
+        (click)="bookOnWhatsApp(detail)"
+      >
+        <i class="bi bi-chat-square-text"></i>
+        <span>Book / Ask Price on WhatsApp</span>
+      </button>
+
+      <!-- Secondary Call & Customize Row -->
+      <div class="mt-modal-secondary d-grid gap-2">
+        <a
+          class="mt-modal-call d-inline-flex align-items-center justify-content-center gap-2"
+          [href]="'tel:+91' + cleanPhoneNumber"
+        >
+          <i class="bi bi-telephone-fill"></i>
+          <span>Call Desk</span>
+        </a>
+
+        <button
+          type="button"
+          class="mt-modal-custom border-0 bg-transparent"
+          (click)="customizeInPlanner(detail)"
+        >
+          Customize
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -34,3 +34,8 @@ body {
 }
 
 /* You can add global styles to this file, and also import other style files */
+@media (max-width: 991.98px) {
+  body {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+}

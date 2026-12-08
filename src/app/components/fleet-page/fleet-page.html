@@ -1,0 +1,153 @@
+<section class="mt-fleet-page">
+  <div class="mt-container">
+    <!-- Page Header -->
+    <header class="mt-fleet-page__head">
+      <p class="mt-fleet-page__eyebrow">WELL-MAINTAINED &amp; GPS TRACKED</p>
+      <h1 class="mt-fleet-page__title">Our Premium Vehicles &amp; Coaches</h1>
+      <p class="mt-fleet-page__subtitle">
+        Choose from executive luxury vans, spacious group travellers, or comfortable 7-seater family
+        MUVs with experienced, uniformed chauffeurs.
+      </p>
+
+      <!-- Filter Chips -->
+      <div class="mt-fleet-page__filters" role="tablist" aria-label="Filter vehicles">
+        <button
+          *ngFor="let tab of filterTabs"
+          type="button"
+          class="mt-filter-chip rounded-pill"
+          [class.is-active]="activeFilter === tab.id"
+          (click)="setFilter(tab.id)"
+        >
+          {{ tab.label }}
+        </button>
+      </div>
+    </header>
+
+    <!-- Vehicles Grid (1-Col Mobile, 2-Col Tablet, 3-Col Desktop) -->
+    <div class="mt-fleet-page__grid">
+      <article *ngFor="let vehicle of filteredVehicles" class="mt-vehicle-card">
+        <div class="mt-vehicle-card__media" (click)="openSpecs(vehicle)">
+          <img [src]="vehicle.imageUrl" [alt]="vehicle.name" loading="lazy" />
+          <div class="mt-vehicle-card__scrim"></div>
+
+          <span class="mt-vehicle-card__top-badge rounded-pill">
+            {{ vehicle.topBadge }}
+          </span>
+
+          <div class="mt-vehicle-card__bottom-pills d-flex align-items-center gap-3">
+            <span>
+              <i class="bi bi-people-fill"></i>
+              {{ vehicle.seating }}
+            </span>
+            <span>
+              <i class="bi bi-snow"></i>
+              {{ vehicle.acLabel }}
+            </span>
+          </div>
+        </div>
+
+        <div class="mt-vehicle-card__body d-flex flex-column">
+          <h2 class="mt-vehicle-card__name">{{ vehicle.name }}</h2>
+
+          <p class="mt-vehicle-card__subspecs">
+            <i class="bi bi-luggage-fill"></i>
+            <span>{{ vehicle.luggageAndAc }}</span>
+          </p>
+
+          <p class="mt-vehicle-card__desc">{{ vehicle.description }}</p>
+
+          <div
+            class="mt-vehicle-card__actions d-flex align-items-center justify-content-between gap-2 mt-auto"
+          >
+            <button
+              type="button"
+              class="mt-btn-book border-0 d-inline-flex align-items-center justify-content-center gap-2"
+              (click)="bookOnWhatsApp(vehicle)"
+            >
+              <i class="bi bi-chat-square-text"></i>
+              <span>Book Vehicle</span>
+            </button>
+
+            <button
+              type="button"
+              class="mt-btn-specs border-0 bg-transparent"
+              (click)="openSpecs(vehicle)"
+            >
+              Specs
+            </button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- VEHICLE SPECS & DETAILS MODAL / SHEET -->
+<div
+  *ngIf="selectedVehicle as detail"
+  class="mt-modal-backdrop"
+  role="dialog"
+  aria-modal="true"
+  [attr.aria-label]="detail.name + ' specifications'"
+  (click)="closeSpecs()"
+>
+  <div class="mt-specs-modal" (click)="$event.stopPropagation()">
+    <div class="mt-specs-modal__media">
+      <img [src]="detail.imageUrl" [alt]="detail.name" />
+      <button
+        type="button"
+        class="mt-specs-modal__close border-0"
+        aria-label="Close specifications"
+        (click)="closeSpecs()"
+      >
+        <i class="bi bi-x-lg"></i>
+      </button>
+      <span class="mt-specs-modal__badge rounded-pill">{{ detail.topBadge }}</span>
+    </div>
+
+    <div class="mt-specs-modal__body">
+      <h2 class="mt-specs-modal__title">{{ detail.name }}</h2>
+      <p class="mt-specs-modal__meta">{{ detail.seating }} • {{ detail.luggageAndAc }}</p>
+      <p class="mt-specs-modal__desc">{{ detail.fullDescription }}</p>
+
+      <div class="mt-specs-modal__highlights">
+        <p class="mt-specs-modal__sec-label">KEY HIGHLIGHTS &amp; INCLUSIONS</p>
+        <ul class="mt-check-list list-unstyled mb-0 d-flex flex-column gap-2">
+          <li *ngFor="let point of detail.highlights" class="d-flex align-items-start gap-2">
+            <i class="bi bi-check-circle-fill flex-shrink-0"></i>
+            <span>{{ point }}</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Primary WhatsApp CTA -->
+      <button
+        type="button"
+        class="mt-modal-wa border-0 w-100 d-flex align-items-center justify-content-center gap-2"
+        (click)="bookOnWhatsApp(detail)"
+      >
+        <i class="bi bi-chat-square-text"></i>
+        <span>Book / Ask Price on WhatsApp</span>
+      </button>
+
+      <!-- Secondary Call & Customize Row -->
+      <div class="mt-modal-secondary d-grid gap-2">
+        <a
+          class="mt-modal-call d-inline-flex align-items-center justify-content-center gap-2"
+          [href]="'tel:+91' + phoneNumber"
+        >
+          <i class="bi bi-telephone-fill"></i>
+          <span>Call Desk</span>
+        </a>
+
+        <button
+          type="button"
+          class="mt-modal-custom border-0 bg-transparent"
+          (click)="customizeInPlanner(detail)"
+        >
+          Customize
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

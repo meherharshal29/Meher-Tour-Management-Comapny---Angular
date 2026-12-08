@@ -1,0 +1,85 @@
+<section class="mt-owner" id="owner-desk">
+  <div class="mt-container">
+    <div class="mt-owner__card">
+      <div class="mt-owner__grid">
+        <!-- Left: Portrait / Brand Desk Card -->
+        <div class="mt-owner__profile-col">
+          <div class="mt-profile-frame">
+            <img
+              [src]="owner.avatarUrl"
+              [alt]="owner.name + ' — ' + owner.role"
+              class="mt-profile-frame__img"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="mt-owner__quick-stats">
+            <div *ngFor="let stat of owner.stats" class="mt-mini-stat">
+              <strong>{{ stat.value }}</strong>
+              <span>{{ stat.label }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Founder / Owner Details & Direct Desk Actions -->
+        <div class="mt-owner__info-col d-flex flex-column">
+          <p class="mt-owner__eyebrow">{{ eyebrow }}</p>
+          <h2 class="mt-owner__name">{{ owner.name }}</h2>
+          <p class="mt-owner__role">{{ owner.role }} • {{ owner.companyName }}</p>
+
+          <p class="mt-owner__bio">{{ owner.bio }}</p>
+
+          <!-- Key Operational Highlights -->
+          <div class="mt-owner__highlights">
+            <div
+              *ngFor="let item of owner.highlights"
+              class="mt-owner-point d-flex align-items-start gap-2"
+            >
+              <i class="bi bi-check-circle-fill flex-shrink-0"></i>
+              <span>{{ item }}</span>
+            </div>
+          </div>
+
+          <!-- Location & Desk Contact Row -->
+          <div class="mt-owner__meta-strip">
+            <div class="mt-meta-box">
+              <span class="mt-meta-box__label">HEADQUARTERS</span>
+              <strong class="mt-meta-box__val">
+                <i class="bi bi-geo-alt-fill"></i>
+                <span>{{ owner.location }}</span>
+              </strong>
+            </div>
+
+            <div class="mt-meta-box">
+              <span class="mt-meta-box__label">DIRECT DESK</span>
+              <strong class="mt-meta-box__val">
+                <i class="bi bi-telephone-fill"></i>
+                <span>{{ owner.phoneNumber }}</span>
+              </strong>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="mt-owner__actions mt-auto">
+            <button
+              type="button"
+              class="mt-btn-wa border-0 d-inline-flex align-items-center justify-content-center gap-2"
+              (click)="contactWhatsApp()"
+            >
+              <i class="bi bi-whatsapp"></i>
+              <span>Message on WhatsApp</span>
+            </button>
+
+            <a
+              class="mt-btn-call d-inline-flex align-items-center justify-content-center gap-2"
+              [href]="'tel:+91' + cleanPhone"
+            >
+              <i class="bi bi-telephone-fill"></i>
+              <span>Call {{ owner.phoneNumber }}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

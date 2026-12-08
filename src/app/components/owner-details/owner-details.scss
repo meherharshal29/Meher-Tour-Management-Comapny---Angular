@@ -1,0 +1,309 @@
+$bp-tablet: 768px;
+$bp-desktop: 992px;
+
+$brand-teal: #0f4c52;
+$brand-teal-dark: #093539;
+$brand-whatsapp: #28a76b;
+$brand-whatsapp-dark: #218f5b;
+$brand-gold: #b88a2d;
+
+$bg-page: #fafaf8;
+$bg-surface: #ffffff;
+$bg-warm-card: #f8f7f3;
+$bg-soft-teal: #e6f0ef;
+
+$text-primary: #142224;
+$text-secondary: #5e6b6d;
+$text-muted: #869294;
+$border-subtle: #e5e8e8;
+
+$font-serif: 'Playfair Display', Georgia, serif;
+
+.mt-container {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: 16px;
+
+    @media (min-width: $bp-tablet) {
+        padding-inline: 24px;
+    }
+
+    @media (min-width: $bp-desktop) {
+        padding-inline: 32px;
+    }
+}
+
+.mt-owner {
+    padding: 6px 0 96px;
+
+    @media (min-width: $bp-desktop) {
+        padding: 28px 0 56px;
+    }
+
+    &__card {
+        background: $bg-surface;
+        border: 1px solid $border-subtle;
+        border-radius: 22px;
+        padding: 14px;
+        box-shadow: 0 8px 24px rgba(15, 76, 82, 0.05);
+
+        @media (min-width: $bp-desktop) {
+            background: $bg-warm-card;
+            border-color: #ece9df;
+            border-radius: 28px;
+            padding: 36px;
+        }
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+
+        @media (min-width: $bp-desktop) {
+            grid-template-columns: minmax(290px, 0.78fr) minmax(0, 1.22fr);
+            gap: 36px;
+            align-items: center;
+        }
+    }
+
+    &__quick-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin-top: 10px;
+    }
+
+    &__eyebrow {
+        margin: 0;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: $brand-gold;
+
+        @media (min-width: $bp-desktop) {
+            font-size: 11px;
+        }
+    }
+
+    &__name {
+        margin: 4px 0 0;
+        font-family: $font-serif;
+        font-size: 23px;
+        font-weight: 700;
+        line-height: 1.18;
+        color: $text-primary;
+
+        @media (min-width: $bp-desktop) {
+            font-size: 32px;
+        }
+    }
+
+    &__role {
+        margin: 4px 0 12px;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: $brand-teal;
+
+        @media (min-width: $bp-desktop) {
+            font-size: 14px;
+        }
+    }
+
+    &__bio {
+        margin: 0 0 16px;
+        font-size: 12.5px;
+        line-height: 1.58;
+        color: $text-secondary;
+
+        @media (min-width: $bp-desktop) {
+            font-size: 14px;
+            max-width: 620px;
+        }
+    }
+
+    &__highlights {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+        margin-bottom: 18px;
+
+        @media (min-width: $bp-tablet) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px 16px;
+        }
+    }
+
+    &__meta-strip {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-bottom: 18px;
+
+        @media (min-width: $bp-tablet) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+    }
+
+    &__actions {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+
+        @media (min-width: $bp-tablet) {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+    }
+}
+
+.mt-profile-frame {
+    position: relative;
+    border-radius: 22px;
+    overflow: hidden;
+    aspect-ratio: 4 / 4.3;
+    min-height: 290px;
+    background: $bg-soft-teal;
+    border: 1px solid $border-subtle;
+    box-shadow: 0 8px 20px rgba(15, 76, 82, 0.08);
+
+    @media (min-width: $bp-desktop) {
+        aspect-ratio: 4 / 4.2;
+        min-height: 320px;
+        border-radius: 24px;
+    }
+
+    &__img {
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+        object-fit: cover;
+        object-position: top center;
+        display: block;
+    }
+
+    &__badge {
+        position: absolute;
+        left: 12px;
+        bottom: 12px;
+        z-index: 2;
+        padding: 5px 12px;
+        background: rgba(255, 255, 255, 0.96);
+        color: $text-primary;
+        font-size: 11px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+
+        i {
+            color: $brand-teal;
+        }
+    }
+}
+
+.mt-mini-stat {
+    background: $bg-surface;
+    border: 1px solid $border-subtle;
+    border-radius: 14px;
+    padding: 10px 8px;
+    text-align: center;
+
+    strong {
+        display: block;
+        font-family: $font-serif;
+        font-size: 15px;
+        color: $text-primary;
+        line-height: 1.15;
+    }
+
+    span {
+        display: block;
+        margin-top: 2px;
+        font-size: 10px;
+        color: $text-secondary;
+    }
+}
+
+.mt-owner-point {
+    font-size: 12px;
+    font-weight: 500;
+    color: $text-primary;
+
+    i {
+        color: $brand-whatsapp;
+        font-size: 13px;
+        margin-top: 2px;
+    }
+}
+
+.mt-meta-box {
+    background: $bg-surface;
+    border: 1px solid $border-subtle;
+    border-radius: 14px;
+    padding: 11px 14px;
+
+    &__label {
+        display: block;
+        font-size: 9.5px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: $text-muted;
+    }
+
+    &__val {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 3px;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: $text-primary;
+
+        i {
+            color: $brand-teal;
+        }
+    }
+}
+
+.mt-btn-wa,
+.mt-btn-call {
+    padding: 13px 20px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+
+    @media (min-width: $bp-desktop) {
+        font-size: 13.5px;
+    }
+
+    &:hover {
+        transform: translateY(-1px);
+    }
+}
+
+.mt-btn-wa {
+    background: $brand-whatsapp;
+    color: #ffffff;
+
+    &:hover {
+        background: $brand-whatsapp-dark;
+    }
+}
+
+.mt-btn-call {
+    background: $brand-teal;
+    color: #ffffff;
+
+    &:hover {
+        background: $brand-teal-dark;
+    }
+}

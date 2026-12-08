@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 
 export interface TrustAdvantageItem {
   id: string;
@@ -19,7 +20,7 @@ export interface ConciergeFaqItem {
 @Component({
   selector: 'app-advantage-faq',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterModule],
   templateUrl: './advantage-faq.html',
   styleUrl: './advantage-faq.scss'
 })

@@ -1,0 +1,156 @@
+<section class="mt-pkg-page">
+  <div class="mt-container">
+    <!-- Page Header -->
+    <header class="mt-pkg-page__head">
+      <p class="mt-pkg-page__eyebrow">TRANSPORT • HOTEL • SIGHTSEEING</p>
+      <h1 class="mt-pkg-page__title">Popular Tour &amp; Hotel Stay Packages</h1>
+      <p class="mt-pkg-page__subtitle">
+        Every package includes private AC vehicle, pre-booked verified hotel accommodation, daily
+        breakfast options, and complete route coordination.
+      </p>
+
+      <!-- Category Filter Chips -->
+      <div class="mt-pkg-page__filters" role="tablist" aria-label="Filter tour packages">
+        <button
+          *ngFor="let tab of filterTabs"
+          type="button"
+          class="mt-filter-chip rounded-pill"
+          [class.is-active]="activeFilter === tab.id"
+          (click)="setFilter(tab.id)"
+        >
+          {{ tab.label }}
+        </button>
+      </div>
+    </header>
+
+    <!-- Packages Grid (1-Col Mobile, 2-Col Tablet, 3-Col Desktop) -->
+    <div class="mt-pkg-page__grid">
+      <article *ngFor="let pkg of filteredPackages" class="mt-tour-card">
+        <div class="mt-tour-card__media" (click)="openDetails(pkg)">
+          <img [src]="pkg.imageUrl" [alt]="pkg.title" loading="lazy" />
+          <div class="mt-tour-card__scrim"></div>
+
+          <span class="mt-tour-card__duration rounded-pill">
+            {{ pkg.durationBadge }}
+          </span>
+
+          <div class="mt-tour-card__overlay">
+            <p class="mt-tour-card__route d-flex align-items-center gap-1">
+              <i class="bi bi-geo-alt-fill"></i>
+              <span>{{ pkg.routeOverlay }}</span>
+            </p>
+            <h2 class="mt-tour-card__title">{{ pkg.title }}</h2>
+          </div>
+        </div>
+
+        <div class="mt-tour-card__body d-flex flex-column">
+          <p class="mt-tour-card__desc">{{ pkg.description }}</p>
+
+          <!-- 2x2 Quick Inclusions -->
+          <div class="mt-tour-card__inclusions">
+            <span
+              *ngFor="let inc of pkg.cardInclusions"
+              class="mt-inc-pill d-inline-flex align-items-center gap-1"
+            >
+              <i class="bi bi-check-circle-fill"></i>
+              <span>{{ inc }}</span>
+            </span>
+          </div>
+
+          <!-- Footer Actions -->
+          <div
+            class="mt-tour-card__footer d-flex align-items-center justify-content-between gap-2 mt-auto"
+          >
+            <button
+              type="button"
+              class="mt-btn-details border-0 bg-transparent d-inline-flex align-items-center gap-1"
+              (click)="openDetails(pkg)"
+            >
+              <span>View Details</span>
+              <i class="bi bi-arrow-right"></i>
+            </button>
+
+            <button
+              type="button"
+              class="mt-btn-quote border-0 d-inline-flex align-items-center justify-content-center gap-2"
+              (click)="getQuoteOnWhatsApp(pkg)"
+            >
+              <i class="bi bi-chat-square-text"></i>
+              <span>Get Quote</span>
+            </button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGE DETAILS MODAL / SHEET -->
+<div
+  *ngIf="selectedPackage as detail"
+  class="mt-modal-backdrop"
+  role="dialog"
+  aria-modal="true"
+  [attr.aria-label]="detail.title + ' details'"
+  (click)="closeDetails()"
+>
+  <div class="mt-detail-modal" (click)="$event.stopPropagation()">
+    <div class="mt-detail-modal__media">
+      <img [src]="detail.imageUrl" [alt]="detail.title" />
+      <button
+        type="button"
+        class="mt-detail-modal__close border-0"
+        aria-label="Close package details"
+        (click)="closeDetails()"
+      >
+        <i class="bi bi-x-lg"></i>
+      </button>
+      <span class="mt-detail-modal__duration rounded-pill">{{ detail.durationBadge }}</span>
+    </div>
+
+    <div class="mt-detail-modal__body">
+      <h2 class="mt-detail-modal__title">{{ detail.title }}</h2>
+      <p class="mt-detail-modal__subroute">{{ detail.detailSubroute }}</p>
+      <p class="mt-detail-modal__desc">{{ detail.fullDescription }}</p>
+
+      <div class="mt-detail-modal__highlights">
+        <p class="mt-detail-modal__sec-label">KEY HIGHLIGHTS &amp; INCLUSIONS</p>
+        <ul class="mt-check-list list-unstyled mb-0 d-flex flex-column gap-2">
+          <li *ngFor="let point of detail.modalHighlights" class="d-flex align-items-start gap-2">
+            <i class="bi bi-check-circle-fill flex-shrink-0"></i>
+            <span>{{ point }}</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Primary WhatsApp CTA -->
+      <button
+        type="button"
+        class="mt-modal-wa border-0 w-100 d-flex align-items-center justify-content-center gap-2"
+        (click)="getQuoteOnWhatsApp(detail)"
+      >
+        <i class="bi bi-chat-square-text"></i>
+        <span>Book / Ask Price on WhatsApp</span>
+      </button>
+
+      <!-- Secondary Call & Customize Row -->
+      <div class="mt-modal-secondary d-grid gap-2">
+        <a
+          class="mt-modal-call d-inline-flex align-items-center justify-content-center gap-2"
+          [href]="'tel:+91' + phoneNumber"
+        >
+          <i class="bi bi-telephone-fill"></i>
+          <span>Call Desk</span>
+        </a>
+
+        <button
+          type="button"
+          class="mt-modal-custom border-0 bg-transparent"
+          (click)="customizeInPlanner(detail)"
+        >
+          Customize
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

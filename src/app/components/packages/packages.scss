@@ -3,6 +3,8 @@ $bp-desktop: 992px;
 
 $brand-teal: #0f4c52;
 $brand-teal-dark: #093539;
+$brand-whatsapp: #28a76b;
+$brand-whatsapp-dark: #218f5b;
 $brand-gold: #b88a2d;
 
 $bg-surface: #ffffff;
@@ -10,6 +12,7 @@ $bg-soft-teal: #e6f0ef;
 
 $text-primary: #142224;
 $text-secondary: #5e6b6d;
+$text-muted: #869294;
 $border-subtle: #e5e8e8;
 
 $font-serif: 'Playfair Display', Georgia, serif;
@@ -173,6 +176,7 @@ $font-serif: 'Playfair Display', Georgia, serif;
         position: relative;
         height: 176px;
         background: #1d2f31;
+        cursor: pointer;
 
         @media (min-width: $bp-desktop) {
             height: 210px;
@@ -322,5 +326,187 @@ $font-serif: 'Playfair Display', Georgia, serif;
 
     &:hover {
         background: $brand-teal-dark;
+    }
+}
+
+/* PACKAGE DETAILS MODAL / BOTTOM SHEET */
+.mt-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(12, 24, 26, 0.56);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0;
+
+    @media (min-width: $bp-tablet) {
+        align-items: center;
+        padding: 20px;
+    }
+}
+
+.mt-detail-modal {
+    width: 100%;
+    max-width: 520px;
+    max-height: 92dvh;
+    overflow-y: auto;
+    background: $bg-surface;
+    border-radius: 24px 24px 0 0;
+    box-shadow: 0 24px 60px rgba(10, 24, 26, 0.28);
+
+    @media (min-width: $bp-tablet) {
+        border-radius: 24px;
+    }
+
+    &__media {
+        position: relative;
+        height: 215px;
+        background: #1a292b;
+
+        @media (min-width: $bp-tablet) {
+            height: 245px;
+        }
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+    }
+
+    &__close {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.94);
+        color: $text-primary;
+        display: grid;
+        place-items: center;
+        font-size: 13px;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    }
+
+    &__duration {
+        position: absolute;
+        left: 16px;
+        bottom: 14px;
+        padding: 5px 12px;
+        background: rgba(255, 255, 255, 0.96);
+        color: $brand-gold;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    &__body {
+        padding: 20px 18px calc(22px + env(safe-area-inset-bottom));
+
+        @media (min-width: $bp-tablet) {
+            padding: 24px;
+        }
+    }
+
+    &__title {
+        margin: 0;
+        font-family: $font-serif;
+        font-size: 22px;
+        font-weight: 600;
+        color: $text-primary;
+        line-height: 1.22;
+    }
+
+    &__subroute {
+        margin: 5px 0 10px;
+        font-size: 11.5px;
+        font-weight: 600;
+        color: $brand-gold;
+    }
+
+    &__desc {
+        margin: 0 0 16px;
+        font-size: 13px;
+        line-height: 1.55;
+        color: $text-secondary;
+    }
+
+    &__highlights {
+        padding-top: 14px;
+        border-top: 1px solid $border-subtle;
+        margin-bottom: 18px;
+    }
+
+    &__sec-label {
+        margin: 0 0 10px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: $text-muted;
+    }
+}
+
+.mt-check-list {
+    li {
+        font-size: 12.5px;
+        font-weight: 500;
+        color: $text-primary;
+
+        i {
+            color: $brand-whatsapp;
+            font-size: 14px;
+            margin-top: 1px;
+        }
+    }
+}
+
+.mt-modal-wa {
+    padding: 13px 18px;
+    border-radius: 12px;
+    background: $brand-whatsapp;
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-bottom: 10px;
+    transition: background-color 0.15s ease;
+
+    &:hover {
+        background: $brand-whatsapp-dark;
+    }
+}
+
+.mt-modal-secondary {
+    grid-template-columns: 1fr 1fr;
+}
+
+.mt-modal-call {
+    padding: 11px 14px;
+    border-radius: 12px;
+    background: $brand-teal;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+        background: $brand-teal-dark;
+    }
+}
+
+.mt-modal-custom {
+    padding: 11px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: $brand-gold;
+    cursor: pointer;
+
+    &:hover {
+        background: #fbf5e6;
     }
 }

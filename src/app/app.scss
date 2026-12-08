@@ -1,0 +1,11 @@
+$bp-desktop: 992px;
+
+.mt-app-main {
+    display: block;
+    min-height: calc(100dvh - 64px);
+    padding-bottom: calc(65px + env(safe-area-inset-bottom));
+
+    @media (min-width: $bp-desktop) {
+        padding-bottom: 0;
+    }
+}

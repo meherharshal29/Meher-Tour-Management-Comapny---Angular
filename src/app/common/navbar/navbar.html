@@ -1,55 +1,34 @@
 <header class="mt-navbar">
   <div class="mt-navbar__inner">
     <!-- Brand -->
-    <a class="mt-navbar__brand" (click)="navigate('home')">
+    <a routerLink="/" class="mt-navbar__brand" (click)="navigate('home')">
       <span class="mt-navbar__logo" aria-hidden="true">
         <i class="bi bi-compass"></i>
       </span>
       <div class="mt-navbar__titles">
-        <span class="mt-navbar__title">Meher Tours</span>
-        <span class="mt-navbar__subtitle">Nagpur • Pan-India Concierge</span>
+        <span class="mt-navbar__title">{{ brandTitle }}</span>
+        <span class="mt-navbar__subtitle">{{ subtitle }}</span>
       </div>
     </a>
 
     <!-- Desktop Navigation Links -->
     <nav class="mt-navbar__links" aria-label="Main navigation">
-      <button
-        type="button"
-        class="mt-nav-link"
-        [class.is-active]="activeTab === 'home'"
-        (click)="navigate('home')"
+      <a
+        *ngFor="let item of navItems"
+        [routerLink]="item.route"
+        routerLinkActive="is-active"
+        [routerLinkActiveOptions]="{ exact: item.exact }"
+        class="mt-nav-link text-decoration-none"
+        [class.is-active]="activeTab === item.id"
+        (click)="navigate(item.id)"
       >
-        Home
-      </button>
-      <button
-        type="button"
-        class="mt-nav-link"
-        [class.is-active]="activeTab === 'fleet'"
-        (click)="navigate('fleet')"
-      >
-        Signature Fleet
-      </button>
-      <button
-        type="button"
-        class="mt-nav-link"
-        [class.is-active]="activeTab === 'packages'"
-        (click)="navigate('packages')"
-      >
-        Curated Packages
-      </button>
-      <button
-        type="button"
-        class="mt-nav-link"
-        [class.is-active]="activeTab === 'planner'"
-        (click)="navigate('planner')"
-      >
-        Trip Planner
-      </button>
+        {{ item.label }}
+      </a>
     </nav>
 
     <!-- Actions (Icon circles on mobile, full pill buttons on desktop) -->
     <div class="mt-navbar__actions">
-      <a class="mt-action-call" [href]="'tel:+91' + phoneNumber" aria-label="Call Meher Tours">
+      <a class="mt-action-call" [href]="'tel:+91' + cleanPhoneNumber" aria-label="Call Meher Tours">
         <i class="bi bi-telephone-fill"></i>
         <span class="mt-desktop-only">{{ phoneNumber }}</span>
       </a>

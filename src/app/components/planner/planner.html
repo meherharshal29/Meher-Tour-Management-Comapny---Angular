@@ -1,0 +1,262 @@
+<section class="mt-planner" id="trip-planner">
+  <div class="mt-container">
+    <div class="mt-planner__head">
+      <p class="mt-planner__eyebrow">INSTANT CONCIERGE QUOTE</p>
+      <h2 class="mt-planner__title">Smart Trip &amp; Fleet Planner</h2>
+      <p class="mt-planner__subtitle">
+        Auto-matches the ideal vehicle for your group and prepares a ready-to-send WhatsApp
+        itinerary.
+      </p>
+    </div>
+
+    <form class="mt-planner__form" (ngSubmit)="submitInquiry()" novalidate>
+      <div class="mt-planner__grid">
+        <!-- STEPS 01 & 02 -->
+        <div class="mt-planner__main-col d-flex flex-column gap-4">
+          <div class="mt-step-block">
+            <div class="mt-step-block__header d-flex align-items-center gap-2">
+              <span class="mt-step-num">01</span>
+              <h3>Route &amp; Service</h3>
+            </div>
+
+            <div class="mt-field mt-mb-12">
+              <label for="serviceNeed">What do you need?</label>
+              <div class="mt-input-wrap">
+                <select
+                  id="serviceNeed"
+                  name="serviceNeed"
+                  [(ngModel)]="formData.serviceNeed"
+                  class="mt-select"
+                >
+                  <option *ngFor="let opt of serviceOptions" [value]="opt">
+                    {{ opt }}
+                  </option>
+                </select>
+                <i class="bi bi-chevron-down mt-select-chevron"></i>
+              </div>
+            </div>
+
+            <div class="mt-route-pair">
+              <div class="mt-field">
+                <label for="pickupCity">Pickup City</label>
+                <div class="mt-input-wrap">
+                  <input
+                    id="pickupCity"
+                    type="text"
+                    name="pickupCity"
+                    [(ngModel)]="formData.pickupCity"
+                    placeholder="Nagpur"
+                  />
+                </div>
+              </div>
+
+              <div class="mt-field">
+                <label for="destinationRoute">Destination / Route</label>
+                <div class="mt-input-wrap">
+                  <input
+                    id="destinationRoute"
+                    type="text"
+                    name="destination"
+                    [(ngModel)]="formData.destination"
+                    (input)="validationError = ''"
+                    placeholder="Destination / Route"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-quick-routes d-flex align-items-center gap-2">
+              <button
+                *ngFor="let chip of quickDestinationChips"
+                type="button"
+                class="mt-dest-chip rounded-pill"
+                [class.is-selected]="formData.destination === chip"
+                (click)="selectQuickRoute(chip)"
+              >
+                {{ chip }}
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-step-block">
+            <div class="mt-step-block__header d-flex align-items-center gap-2">
+              <span class="mt-step-num">02</span>
+              <h3>Date &amp; Group Size</h3>
+            </div>
+
+            <div class="mt-date-pax-row">
+              <div class="mt-date-card d-flex align-items-center gap-2">
+                <span class="mt-date-card__icon">
+                  <i class="bi bi-calendar3"></i>
+                </span>
+                <div class="mt-date-card__meta">
+                  <label for="travelDate">Travel Date</label>
+                  <input
+                    id="travelDate"
+                    type="date"
+                    name="travelDate"
+                    [(ngModel)]="formData.travelDate"
+                    class="mt-date-input"
+                  />
+                  <span class="mt-date-display">{{ formattedTravelDate }}</span>
+                </div>
+              </div>
+
+              <div class="mt-pax-card d-flex align-items-center justify-content-between">
+                <button
+                  type="button"
+                  class="mt-pax-btn border-0 bg-transparent"
+                  aria-label="Decrease travelers"
+                  (click)="updateTravelers(-1)"
+                >
+                  <i class="bi bi-dash"></i>
+                </button>
+
+                <div class="mt-pax-card__count text-center">
+                  <strong>{{ formData.travelers }}</strong>
+                  <span>Travelers</span>
+                </div>
+
+                <button
+                  type="button"
+                  class="mt-pax-btn border-0 bg-transparent"
+                  aria-label="Increase travelers"
+                  (click)="updateTravelers(1)"
+                >
+                  <i class="bi bi-plus"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="mt-match-card d-flex align-items-center gap-3">
+              <img
+                [src]="recommendedMatch.imageUrl"
+                [alt]="recommendedMatch.vehicleTitle"
+                class="mt-match-card__img flex-shrink-0"
+              />
+              <div class="mt-match-card__info">
+                <p class="mt-match-card__tag">
+                  <i class="bi bi-stars"></i>
+                  <span>BEST MATCH FOR {{ formData.travelers }} PAX</span>
+                </p>
+                <h4 class="mt-match-card__title">{{ recommendedMatch.vehicleTitle }}</h4>
+                <p class="mt-match-card__desc">{{ recommendedMatch.summary }}</p>
+              </div>
+            </div>
+
+            <div class="mt-field mt-mb-12">
+              <label for="preferredVehicle">Preferred Vehicle</label>
+              <div class="mt-input-wrap">
+                <select
+                  id="preferredVehicle"
+                  name="preferredVehicle"
+                  [(ngModel)]="formData.preferredVehicle"
+                  class="mt-select"
+                >
+                  <option *ngFor="let v of vehicleOptions" [value]="v">
+                    {{ v }}
+                  </option>
+                </select>
+                <i class="bi bi-chevron-down mt-select-chevron"></i>
+              </div>
+            </div>
+
+            <div class="mt-field">
+              <label for="hotelPreference">Hotel Preference</label>
+              <div class="mt-input-wrap">
+                <select
+                  id="hotelPreference"
+                  name="hotelPreference"
+                  [(ngModel)]="formData.hotelPreference"
+                  class="mt-select"
+                >
+                  <option *ngFor="let h of hotelOptions" [value]="h">
+                    {{ h }}
+                  </option>
+                </select>
+                <i class="bi bi-chevron-down mt-select-chevron"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 03 & WHATSAPP SUBMISSION -->
+        <div class="mt-planner__side-col">
+          <div class="mt-step-block mt-step-block--summary">
+            <div class="mt-step-block__header d-flex align-items-center gap-2">
+              <span class="mt-step-num">03</span>
+              <h3>Your Details</h3>
+            </div>
+
+            <div class="mt-contact-row">
+              <div class="mt-field">
+                <div class="mt-input-wrap">
+                  <input
+                    type="text"
+                    name="customerName"
+                    [(ngModel)]="formData.customerName"
+                    (input)="validationError = ''"
+                    placeholder="Your Name"
+                    aria-label="Your Name"
+                  />
+                </div>
+              </div>
+
+              <div class="mt-field">
+                <div class="mt-input-wrap">
+                  <input
+                    type="tel"
+                    name="customerPhone"
+                    [(ngModel)]="formData.customerPhone"
+                    (input)="validationError = ''"
+                    placeholder="Your Mobile No."
+                    aria-label="Your Mobile No."
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-summary-box">
+              <div class="mt-summary-box__row">
+                <span>Route</span>
+                <strong
+                  >{{ formData.pickupCity || 'Nagpur' }} →
+                  {{ formData.destination || 'Select Route' }}</strong
+                >
+              </div>
+              <div class="mt-summary-box__row">
+                <span>Schedule &amp; Group</span>
+                <strong>{{ formattedTravelDate }} • {{ formData.travelers }} Pax</strong>
+              </div>
+              <div class="mt-summary-box__row">
+                <span>Vehicle</span>
+                <strong>{{ activeVehicleSummary }}</strong>
+              </div>
+              <div class="mt-summary-box__row">
+                <span>Stay</span>
+                <strong>{{ formData.hotelPreference }}</strong>
+              </div>
+            </div>
+
+            <div
+              *ngIf="validationError"
+              class="mt-alert-box d-flex align-items-center gap-2"
+              role="alert"
+            >
+              <i class="bi bi-exclamation-circle-fill flex-shrink-0"></i>
+              <span>{{ validationError }}</span>
+            </div>
+
+            <button
+              type="submit"
+              class="mt-wa-submit border-0 w-100 d-flex align-items-center justify-content-center gap-2"
+            >
+              <i class="bi bi-whatsapp"></i>
+              <span>Send Inquiry on WhatsApp ({{ conciergePhone }})</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>

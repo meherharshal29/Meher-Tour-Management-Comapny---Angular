@@ -1,6 +1,7 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 
 export interface QuickQuotePayload {
   route: string;
@@ -16,6 +17,8 @@ export interface QuickQuotePayload {
   styleUrl: './hero.scss'
 })
 export class HeroComponent {
+  private readonly router = inject(Router);
+
   @Input() heroImageUrl =
     'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80';
 
@@ -42,11 +45,26 @@ export class HeroComponent {
   @Output() categoryChange = new EventEmitter<string>();
 
   emitPlan(): void {
-    this.planJourney.emit({
-      route: this.routeQuery,
+    const payload: QuickQuotePayload = {
+      route: this.routeQuery.trim(),
       groupSize: this.groupSize,
       serviceType: this.serviceType
-    });
+    };
+
+    this.planJourney.emit(payload);
+
+    const queryParams: Record<string, string> = {};
+    if (payload.route) {
+      queryParams['route'] = payload.route;
+    }
+    if (payload.groupSize) {
+      queryParams['groupSize'] = payload.groupSize;
+    }
+    if (payload.serviceType) {
+      queryParams['serviceType'] = payload.serviceType;
+    }
+
+    this.router.navigate(['/planner'], { queryParams });
   }
 
   selectQuickRoute(query: string): void {
